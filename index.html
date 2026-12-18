@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@astro_jyoti — Калькулятор Лагни та Раші (Джйотіш)</title>
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Підключення витончених шрифтів Cormorant Garamond та Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            pearl: {
+              50: '#fdfbf7',
+              100: '#f8f4ec',
+              200: '#efe7d8',
+            },
+            champagne: {
+              200: '#ebd8b7',
+              300: '#dec08d',
+              400: '#c89d54',
+              500: '#a97d32',
+              600: '#8a611e',
+            },
+            plum: {
+              800: '#3c2a4d',
+              900: '#261a33',
+              950: '#1c1528',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#fdfbf7] text-[#241c2c] font-sans antialiased selection:bg-amber-200/60 selection:text-[#241c2c] overflow-x-hidden relative">
+
+  <!-- Світлий перлинно-золотистий фон із мерехтливими іскрами та сакральною геометрією -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- М'які перлинні, шампань та ніжно-лавандові градієнтні туманності -->
+    <div class="absolute -top-36 -left-32 w-[28rem] h-[28rem] rounded-full bg-amber-200/35 blur-[120px]"></div>
+    <div class="absolute top-1/4 -right-28 w-[26rem] h-[26rem] rounded-full bg-purple-200/35 blur-[120px]"></div>
+    <div class="absolute -bottom-36 left-1/4 w-[30rem] h-[30rem] rounded-full bg-rose-100/45 blur-[120px]"></div>
+
+    <!-- Тонка золота астрологічна мандала та сузір'я на фоні -->
+    <svg class="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[780px] opacity-[0.28]" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="365" stroke="#c89d54" stroke-width="0.9" stroke-dasharray="3 7" />
+      <circle cx="400" cy="400" r="295" stroke="#9d84b7" stroke-width="0.7" />
+      <circle cx="400" cy="400" r="215" stroke="#c89d54" stroke-width="0.7" stroke-dasharray="6 6" />
+      <!-- Тонкі лінії сузір'їв -->
+      <path d="M120 190 L175 155 L230 180 L265 135 M560 150 L615 185 L670 155 L645 215 M145 590 L205 620 L250 580 M575 610 L635 575 L685 615" stroke="#c89d54" stroke-width="0.85" />
+      <circle cx="120" cy="190" r="2.2" fill="#c89d54" />
+      <circle cx="175" cy="155" r="2.8" fill="#a97d32" />
+      <circle cx="230" cy="180" r="2" fill="#9d84b7" />
+      <circle cx="265" cy="135" r="2.5" fill="#c89d54" />
+      <circle cx="560" cy="150" r="2.4" fill="#c89d54" />
+      <circle cx="615" cy="185" r="2.8" fill="#a97d32" />
+      <circle cx="670" cy="155" r="2" fill="#9d84b7" />
+      <circle cx="645" cy="215" r="2.4" fill="#c89d54" />
+    </svg>
+
+    <!-- Контейнер для делікатних золотих та перлинних зірочок (заповнюється JS) -->
+    <div id="starfield" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Головний контейнер додатку -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col min-h-screen">
+
+    <!-- Верхня панель: логотип бренду та перемикач мови UA / EN -->
+    <header class="flex items-center justify-between gap-4 mb-8 sm:mb-10">
+      <a href="https://instagram.com/astro_jyoti" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 focus:outline-none">
+        <!-- Світлий золотистий астрологічний медальйон -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-amber-100 via-[#fff9ee] to-purple-100 border border-[#c89d54]/45 flex items-center justify-center shadow-md shadow-amber-900/10 group-hover:border-[#a97d32] transition-all">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#9c6f24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-wide text-[#241c2c] group-hover:text-[#8a611e] transition-colors">
+            @astro_jyoti
+          </span>
+          <span id="brandSubtitle" class="block text-[11px] sm:text-xs tracking-widest uppercase text-[#7a6855]">
+            Ведична астрологія Джйотіш
+          </span>
+        </div>
+      </a>
+
+      <!-- Перемикач мов UA / EN -->
+      <div class="inline-flex items-center rounded-full bg-white/80 border border-[#c89d54]/30 p-1 shadow-sm backdrop-blur-md" role="group" aria-label="Language switcher">
+        <button type="button" id="btnLangUA" onclick="setLanguage('ua')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 bg-gradient-to-r from-[#dfb975] to-[#cca052] text-[#1f1625] shadow-sm cursor-pointer">
+          UA
+        </button>
+        <button type="button" id="btnLangEN" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer">
+          EN
+        </button>
+      </div>
+    </header>
+
+    <!-- Герой-блок та форма вводу дати -->
+    <main class="flex-grow space-y-6">
+      <section class="text-center space-y-3 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/75 border border-[#c89d54]/35 text-[#7a5418] text-xs tracking-widest uppercase shadow-xs">
+          <span>✦</span>
+          <span id="heroBadge">Сидеричний зодіак • Lagna & Surya Rashi</span>
+          <span>✦</span>
+        </div>
+        <h1 id="heroTitle" class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight bg-gradient-to-r from-[#2c1e38] via-[#7c5318] to-[#4a315e] bg-clip-text text-transparent leading-tight">
+          Дізнайся свою Лагну та знак Раші за Джйотіш
+        </h1>
+        <p id="heroDesc" class="text-sm sm:text-base text-[#54495e] max-w-xl mx-auto leading-relaxed font-normal">
+          У ведичній астрології Лагна (висхідний знак) є основою натальної карти. Введи дату, час і місце народження, щоб розрахувати Лагну та Сур'я Раші.
+        </p>
+      </section>
+
+      <!-- Картка вибору дати, часу та міста народження -->
+      <section class="rounded-3xl bg-white/80 border border-[#c89d54]/30 backdrop-blur-xl p-5 sm:p-7 shadow-xl shadow-[#6d5636]/10">
+        <form id="rashiForm" class="space-y-5" onsubmit="handleCalculate(event)">
+          <!-- Рядок 1: Дата народження -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- День -->
+            <div class="space-y-1.5">
+              <label for="birthDay" id="labelDay" class="block text-xs font-semibold text-[#5a4a3a] uppercase tracking-wider">День</label>
+              <select id="birthDay" required class="w-full rounded-2xl bg-[#fbf8f2] border border-[#c89d54]/35 px-4 py-3 text-sm text-[#241c2c] focus:outline-none focus:border-[#a97d32] focus:ring-2 focus:ring-[#c89d54]/25 transition-all cursor-pointer">
+                <!-- Заповнюється через JS -->
+              </select>
+            </div>
+
+            <!-- Місяць -->
+            <div class="space-y-1.5">
+              <label for="birthMonth" id="labelMonth" class="block text-xs font-semibold text-[#5a4a3a] uppercase tracking-wider">Місяць</label>
+              <select id="birthMonth" required class="w-full rounded-2xl bg-[#fbf8f2] border border-[#c89d54]/35 px-4 py-3 text-sm text-[#241c2c] focus:outline-none focus:border-[#a97d32] focus:ring-2 focus:ring-[#c89d54]/25 transition-all cursor-pointer">
+                <!-- Заповнюється через JS -->
+              </select>
+            </div>
+
+            <!-- Рік -->
+            <div class="space-y-1.5">
+              <label for="birthYear" id="labelYear" class="block text-xs font-semibold text-[#5a4a3a] uppercase tracking-wider">Рік народження</label>
+              <select id="birthYear" required class="w-full rounded-2xl bg-[#fbf8f2] border border-[#c89d54]/35 px-4 py-3 text-sm text-[#241c2c] focus:outline-none focus:border-[#a97d32] focus:ring-2 focus:ring-[#c89d54]/25 transition-all cursor-pointer">
+                <!-- Заповнюється через JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Рядок 2: Час народження + перемикач «Не знаю точний час» -->
+          <div class="rounded-2xl bg-[#f8f3ea]/80 border border-[#c89d54]/25 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <label for="birthTime" id="labelTime" class="block text-xs font-semibold text-[#5a4a3a] uppercase tracking-wider">Час народження (місцевий)</label>
+                <div class="flex items-center gap-2.5">
+                  <input type="time" id="birthTime" value="12:00" class="w-full sm:w-44 rounded-xl bg-white border border-[#c89d54]/35 px-4 py-2.5 text-sm text-[#241c2c] focus:outline-none focus:border-[#a97d32] focus:ring-2 focus:ring-[#c89d54]/25 transition-all disabled:opacity-45 disabled:cursor-not-allowed" />
+                  <span id="timeHint" class="text-[11px] text-[#7a6b5c]">24-год формат (ГГ:ХХ)</span>
+                </div>
+              </div>
+
+              <!-- Чекбокс невідомого часу -->
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none pt-1 sm:pt-5">
+                <input type="checkbox" id="unknownTimeCheckbox" onchange="toggleUnknownTime()" class="w-4 h-4 rounded border-[#c89d54]/50 bg-white accent-[#a97d32] focus:ring-[#c89d54]/30 cursor-pointer" />
+                <span id="unknownTimeLabel" class="text-xs sm:text-sm text-[#3f3548] font-medium">Я не знаю точний час народження</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Рядок 3: Місто народження + ручні координати / UTC -->
+          <div id="locationSection" class="rounded-2xl bg-[#f8f3ea]/80 border border-[#c89d54]/25 p-4 space-y-3.5 transition-opacity duration-200">
+            <div class="relative space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="citySearchInput" id="labelCity" class="block text-xs font-semibold text-[#5a4a3a] uppercase tracking-wider">Місто народження</label>
+                <span id="selectedCoordsBadge" class="text-[11px] text-[#8a611e] font-mono font-medium">50.45°N, 30.52°E • UTC+2</span>
+              </div>
+
+              <!-- Поле пошуку міста з автодоповненням -->
+              <div class="relative">
+                <input type="text" id="citySearchInput" autocomplete="off" placeholder="Почни вводити місто (Київ, Львів, Warsaw, London...)" oninput="handleCityInput()" onfocus="openCityDropdown()" class="w-full rounded-xl bg-white border border-[#c89d54]/35 pl-4 pr-10 py-3 text-sm text-[#241c2c] placeholder:text-[#9c8e80] focus:outline-none focus:border-[#a97d32] focus:ring-2 focus:ring-[#c89d54]/25 transition-all" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8a611e] pointer-events-none text-xs">▼</span>
+              </div>
+
+              <!-- Випадаючий список міст -->
+              <div id="cityDropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 max-h-60 overflow-y-auto rounded-2xl bg-white border border-[#c89d54]/40 shadow-2xl shadow-[#5e4729]/15 divide-y divide-[#efe7d8]">
+                <!-- Заповнюється динамічно -->
+              </div>
+            </div>
+
+            <!-- Перемикач ручного вводу координат і часового поясу UTC -->
+            <div class="pt-1">
+              <button type="button" onclick="toggleManualCoords()" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6c4f82] hover:text-[#8a611e] transition-colors cursor-pointer">
+                <span>⚙</span>
+                <span id="toggleCoordsBtnText">Налаштувати координати та часовий пояс (UTC) вручну</span>
+              </button>
+
+              <div id="manualCoordsPanel" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#c89d54]/20">
+                <div class="space-y-1">
+                  <label for="inputLat" id="labelLat" class="block text-[11px] font-medium text-[#6e5d4d] uppercase tracking-wider">Широта (Latitude)</label>
+                  <input type="number" step="0.0001" min="-90" max="90" id="inputLat" value="50.4501" oninput="syncManualCoordsToBadge()" class="w-full rounded-xl bg-white border border-[#c89d54]/35 px-3 py-2 text-xs text-[#241c2c] focus:outline-none focus:border-[#a97d32]" />
+                </div>
+                <div class="space-y-1">
+                  <label for="inputLon" id="labelLon" class="block text-[11px] font-medium text-[#6e5d4d] uppercase tracking-wider">Довгота (Longitude)</label>
+                  <input type="number" step="0.0001" min="-180" max="180" id="inputLon" value="30.5234" oninput="syncManualCoordsToBadge()" class="w-full rounded-xl bg-white border border-[#c89d54]/35 px-3 py-2 text-xs text-[#241c2c] focus:outline-none focus:border-[#a97d32]" />
+                </div>
+                <div class="space-y-1">
+                  <label for="inputUtc" id="labelUtc" class="block text-[11px] font-medium text-[#6e5d4d] uppercase tracking-wider">Часовий пояс (UTC)</label>
+                  <input type="number" step="0.5" min="-12" max="14" id="inputUtc" value="2" oninput="syncManualCoordsToBadge()" class="w-full rounded-xl bg-white border border-[#c89d54]/35 px-3 py-2 text-xs text-[#241c2c] focus:outline-none focus:border-[#a97d32]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Повідомлення про помилку валідації (замість alert) -->
+          <div id="errorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-300 px-4 py-3 text-xs sm:text-sm text-rose-800 flex items-center gap-2.5">
+            <span>⚠</span>
+            <span id="errorText"></span>
+          </div>
+
+          <!-- Кнопка розрахунку -->
+          <button type="submit" id="submitBtn" class="w-full rounded-2xl py-3.5 px-6 bg-gradient-to-r from-[#e5c17b] via-[#d7ad5d] to-[#e5c17b] hover:from-[#eccb8c] hover:to-[#e0b86b] text-[#1f1625] font-semibold text-sm sm:text-base tracking-wide border border-[#b88935]/40 shadow-lg shadow-[#b88935]/20 hover:shadow-[#b88935]/35 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+            <span id="submitBtnText">Розрахувати Лагну та Раші</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+        </form>
+
+        <!-- Методологічна підказка про Лагну та Сур'я Раші -->
+        <div class="mt-5 pt-4 border-t border-[#c89d54]/20 flex items-start gap-3 text-xs text-[#5d5166] leading-relaxed">
+          <span class="text-[#a97d32] text-base mt-0.5 shrink-0">☽</span>
+          <p id="methodologyNote">
+            Розрахунок виконується у сидеричному зодіаку (Лахірі Айанамша). Лагна (висхідний знак) змінюється кожні ~2 години, тому для її точного визначення важливі час і місто народження. Якщо час невідомий, калькулятор визначить твій Сонячний знак (Сур'я Раші).
+          </p>
+        </div>
+      </section>
+
+      <!-- Секція результатів (прихована до розрахунку) -->
+      <section id="resultSection" class="hidden opacity-0 translate-y-4 transition-all duration-500 ease-out space-y-5">
+        
+        <!-- Підказка, якщо обрано «Не знаю точний час народження» -->
+        <div id="unknownTimeNotice" class="hidden rounded-2xl bg-purple-50/90 border border-purple-200/80 p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm text-[#352942] leading-relaxed shadow-sm">
+          <span class="text-[#a97d32] text-lg shrink-0">✦</span>
+          <div>
+            <p id="unknownTimeNoticeTitle" class="font-semibold text-[#6b4815] mb-1">Лагну не розраховано, оскільки час народження не вказано</p>
+            <p id="unknownTimeNoticeBody" class="text-[#544861]">
+              Висхідний знак (Лагна) змінюється приблизно кожні 2 години відповідно до обертання Землі. Нижче показаний твій сидеричний Сонячний знак (Сур'я Раші). Якщо дізнаєшся час народження (навіть приблизний інтервал), ми зможемо уточнити Лагну на індивідуальній консультації.
+            </p>
+          </div>
+        </div>
+
+        <!-- Перемикач вкладок (Лагна / Сур'я Раші), коли розраховані обидва знаки -->
+        <div id="resultTabsBar" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-white/80 border border-[#c89d54]/30 backdrop-blur-md shadow-sm">
+          <button type="button" id="tabLagnaBtn" onclick="switchResultTab('lagna')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-[#e5c17b] to-[#d5aa58] text-[#1f1625] shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
+            <span>☉</span>
+            <span id="tabLagnaLabel">Лагна (Висхідний знак)</span>
+          </button>
+          <button type="button" id="tabSuryaBtn" onclick="switchResultTab('surya')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer flex items-center justify-center gap-1.5">
+            <span>✦</span>
+            <span id="tabSuryaLabel">Сур'я Раші (Сонячний знак)</span>
+          </button>
+        </div>
+
+        <!-- Коротке зведення обох знаків одночасно (коли відомий час) -->
+        <div id="dualSummaryStrip" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div onclick="switchResultTab('lagna')" class="rounded-2xl bg-gradient-to-r from-amber-100/80 via-white/90 to-[#fbf7ef] border border-[#c89d54]/45 p-3.5 flex items-center justify-between cursor-pointer hover:border-[#a97d32] transition-all shadow-sm">
+            <div>
+              <span id="stripLagnaEyebrow" class="block text-[10px] uppercase tracking-widest text-[#8a611e] font-semibold">Твоя Лагна (Висхідний знак)</span>
+              <span id="stripLagnaValue" class="font-serif text-xl font-bold text-[#241c2c]">—</span>
+              <span id="stripLagnaDeg" class="block text-[11px] text-[#6d5e4f] font-mono mt-0.5"></span>
+            </div>
+            <span id="stripLagnaSymbol" class="text-2xl text-[#9c6f24]"></span>
+          </div>
+
+          <div onclick="switchResultTab('surya')" class="rounded-2xl bg-gradient-to-r from-purple-100/75 via-white/90 to-[#f9f6fc] border border-purple-300/50 p-3.5 flex items-center justify-between cursor-pointer hover:border-purple-400 transition-all shadow-sm">
+            <div>
+              <span id="stripSuryaEyebrow" class="block text-[10px] uppercase tracking-widest text-[#5d4278] font-semibold">Твоя Сур'я Раші (Сонячний знак)</span>
+              <span id="stripSuryaValue" class="font-serif text-xl font-bold text-[#241c2c]">—</span>
+              <span id="stripSuryaDeg" class="block text-[11px] text-[#665973] font-mono mt-0.5"></span>
+            </div>
+            <span id="stripSuryaSymbol" class="text-2xl text-[#6c4f82]"></span>
+          </div>
+        </div>
+
+        <!-- Головна детальна картка активного знаку -->
+        <div class="rounded-3xl bg-gradient-to-b from-white via-[#fdfaf3] to-[#f7f1e6] border border-[#c89d54]/45 backdrop-blur-xl p-6 sm:p-8 shadow-2xl shadow-[#755a34]/12 relative overflow-hidden">
+          <!-- Декоративне тепле світіння всередині картки результату -->
+          <div class="absolute -top-20 -right-20 w-56 h-56 bg-amber-200/35 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-purple-200/25 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Верхній рядок: бейдж + градус / дати -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
+            <span id="resultLabelTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 border border-[#c89d54]/40 text-[#7a5418] text-xs font-semibold">
+              Твоя Лагна (Висхідний знак)
+            </span>
+            <span id="resultDateRange" class="text-xs text-[#6e5d4d] font-medium tracking-wide"></span>
+          </div>
+
+          <!-- Назва знаку та символ -->
+          <div class="flex items-center justify-between gap-4 mb-6 relative z-10">
+            <div>
+              <h2 id="resultSignTitle" class="font-serif text-3xl sm:text-4xl font-bold text-[#241c2c] tracking-tight">
+                <!-- Наприклад: Меша • Овен -->
+              </h2>
+              <p id="resultSanskritSub" class="text-xs sm:text-sm text-[#8a611e] font-medium mt-1 tracking-wide">
+                <!-- Латинська транслітерація + роль знаку -->
+              </p>
+            </div>
+            <div id="resultSymbolBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-100 via-[#fffaf0] to-purple-100 border border-[#c89d54]/45 flex items-center justify-center text-3xl sm:text-4xl text-[#8a611e] shadow-md shadow-amber-900/10 shrink-0">
+              ♈
+            </div>
+          </div>
+
+          <!-- Характеристики: Планета-управитель, Стихія, Гуна -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 relative z-10">
+            <div class="rounded-2xl bg-white/85 border border-[#c89d54]/25 p-3.5 shadow-2xs">
+              <span id="metaPlanetLabel" class="block text-[11px] uppercase tracking-wider text-[#7a6b5c] mb-1">Планета-управитель</span>
+              <span id="metaPlanetValue" class="text-sm font-semibold text-[#7a5418]"></span>
+            </div>
+            <div class="rounded-2xl bg-white/85 border border-[#c89d54]/25 p-3.5 shadow-2xs">
+              <span id="metaElementLabel" class="block text-[11px] uppercase tracking-wider text-[#7a6b5c] mb-1">Стихія (Таттва)</span>
+              <span id="metaElementValue" class="text-sm font-semibold text-[#4e3866]"></span>
+            </div>
+            <div class="rounded-2xl bg-white/85 border border-[#c89d54]/25 p-3.5 shadow-2xs">
+              <span id="metaGunaLabel" class="block text-[11px] uppercase tracking-wider text-[#7a6b5c] mb-1">Якість знаку (Гуна)</span>
+              <span id="metaGunaValue" class="text-sm font-semibold text-[#5b456e]"></span>
+            </div>
+          </div>
+
+          <!-- Опис знаку та задачі душі -->
+          <div class="space-y-4 relative z-10">
+            <p id="resultDescription" class="text-sm sm:text-base text-[#2f2638] leading-relaxed font-normal"></p>
+
+            <!-- Кармічний фокус / порада -->
+            <div class="rounded-2xl bg-gradient-to-r from-amber-100/75 via-purple-50/70 to-white/60 border-l-2 border-[#b88935] p-4">
+              <span id="tipTitle" class="block text-xs font-semibold uppercase tracking-wider text-[#7a5418] mb-1">Кармічний фокус & порада</span>
+              <p id="resultTip" class="text-xs sm:text-sm text-[#43374d] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Кнопка копіювання результату для сторіс -->
+          <div class="mt-6 pt-5 border-t border-[#c89d54]/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 relative z-10">
+            <button type="button" onclick="copyResultToClipboard()" id="copyBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-amber-50/90 border border-[#c89d54]/45 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#2b2135] shadow-xs transition-all cursor-pointer">
+              <svg class="w-4 h-4 text-[#9c6f24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyBtnText">Скопіювати результат для Stories</span>
+            </button>
+
+            <span id="copyStatus" class="text-xs font-medium text-emerald-700 text-center sm:text-right opacity-0 transition-opacity duration-300">
+              ✓ Скопійовано в буфер обміну
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок запрошення на консультації та продукти @astro_jyoti -->
+      <section class="rounded-3xl bg-gradient-to-br from-white/85 via-[#fbf7ef]/90 to-purple-50/70 border border-[#c89d54]/35 backdrop-blur-xl p-6 sm:p-7 shadow-xl shadow-[#6d5636]/10">
+        <div class="flex items-center gap-2 text-[#8a611e] text-xs font-semibold uppercase tracking-widest mb-2">
+          <span>✧</span>
+          <span id="ctaEyebrow">Глибше пізнання себе з @astro_jyoti</span>
+        </div>
+        <h3 id="ctaTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-[#241c2c] mb-2">
+          Хочеш розкрити свою карту повністю?
+        </h3>
+        <p id="ctaSubtitle" class="text-xs sm:text-sm text-[#54495e] leading-relaxed mb-5">
+          Лагна і Сонячний знак відкривають портрет особистості. У повній натальній карті ми також дивимося Чандра Раші (Місяць), Накшатри, планетні періоди (Даші) та твоє призначення.
+        </p>
+
+        <!-- Картки послуг / продуктів -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+          <!-- Картка 1: Консультація -->
+          <div class="rounded-2xl bg-white/85 border border-[#c89d54]/30 p-4 flex flex-col justify-between hover:border-[#a97d32] transition-all shadow-xs">
+            <div class="space-y-1.5 mb-4">
+              <div class="w-8 h-8 rounded-xl bg-amber-100/90 border border-[#c89d54]/35 flex items-center justify-center text-[#8a611e] text-sm font-semibold">☉</div>
+              <h4 id="service1Title" class="font-serif text-lg font-bold text-[#241c2c]">Індивідуальний розбір натальної карти</h4>
+              <p id="service1Desc" class="text-xs text-[#5d5166] leading-relaxed">
+                Визначення Лагни, Чандра Раші, сильних сторін, фінансового потенціалу, стосунків та кармічних задач за Джйотіш.
+              </p>
+            </div>
+            <a href="https://instagram.com/astro_jyoti" target="_blank" rel="noopener noreferrer" id="service1Btn" class="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-gradient-to-r from-[#e5c17b] to-[#d5aa58] hover:from-[#eccb8c] hover:to-[#dfb668] border border-[#b88935]/40 px-3.5 py-2.5 text-xs font-semibold text-[#1f1625] transition-all shadow-xs">
+              Записатися на консультацію
+            </a>
+          </div>
+
+          <!-- Картка 2: Навчання та гайди -->
+          <div class="rounded-2xl bg-white/85 border border-purple-200/80 p-4 flex flex-col justify-between hover:border-purple-400 transition-all shadow-xs">
+            <div class="space-y-1.5 mb-4">
+              <div class="w-8 h-8 rounded-xl bg-purple-100/90 border border-purple-300/60 flex items-center justify-center text-[#5d4278] text-sm font-semibold">✦</div>
+              <h4 id="service2Title" class="font-serif text-lg font-bold text-[#241c2c]">Навчання Джйотіш та жіночі практики</h4>
+              <p id="service2Desc" class="text-xs text-[#5d5166] leading-relaxed">
+                Авторські курси з ведичної астрології з нуля, методички з гармонізації планет та глибинні жіночі практики.
+              </p>
+            </div>
+            <a href="https://instagram.com/astro_jyoti" target="_blank" rel="noopener noreferrer" id="service2Btn" class="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-[#f7f2fc] hover:bg-purple-100/80 border border-purple-300/70 px-3.5 py-2.5 text-xs font-semibold text-[#3d2952] transition-all">
+              Обрати курс або практику
+            </a>
+          </div>
+        </div>
+
+        <!-- Головна кнопка переходу в Instagram -->
+        <a href="https://instagram.com/astro_jyoti" target="_blank" rel="noopener noreferrer" class="w-full rounded-2xl bg-gradient-to-r from-[#31223f] via-[#453057] to-[#31223f] hover:from-[#3d2a4e] hover:to-[#3d2a4e] border border-[#c89d54]/40 py-3.5 px-5 flex items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold text-[#fdf8ee] shadow-md shadow-[#31223f]/15 transition-all">
+          <svg class="w-4 h-4 text-[#e5c17b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span id="igMainBtn">Перейти в блог @astro_jyoti в Instagram</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="mt-10 pt-6 border-t border-[#c89d54]/25 text-center space-y-1.5 text-xs text-[#6e5d4d]">
+      <p>
+        <span class="text-[#8a611e] font-semibold">@astro_jyoti</span>
+        <span id="footerTagline"> • Ведична астрологія Джйотіш (Сидеричний зодіак / Лахірі Айанамша)</span>
+      </p>
+      <p id="footerCopyright" class="text-[11px] text-[#8a7a6a]">
+        Створено з любов'ю до зірок та знань Сходу
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Поточна мова інтерфейсу ('ua' за замовчуванням або 'en')
+    let currentLang = 'ua';
+    // Стан останніх розрахунків: { lagnaIndex, lagnaDegInSign, suryaIndex, suryaDegInSign, hasLagna }
+    let calcState = null;
+    // Активна вкладка детального перегляду: 'lagna' або 'surya'
+    let activeResultTab = 'lagna';
+    // Обране місто з довідника
+    let selectedCity = null;
+
+    // База популярних міст України, Європи та світу з точними координатами та базовим часовим поясом UTC
+    const citiesDatabase = [
+      { id: 'kyiv', ua: 'Київ, Україна', en: 'Kyiv, Ukraine', lat: 50.4501, lon: 30.5234, utc: 2 },
+      { id: 'lviv', ua: 'Львів, Україна', en: 'Lviv, Ukraine', lat: 49.8397, lon: 24.0297, utc: 2 },
+      { id: 'odesa', ua: 'Одеса, Україна', en: 'Odesa, Ukraine', lat: 46.4825, lon: 30.7233, utc: 2 },
+      { id: 'kharkiv', ua: 'Харків, Україна', en: 'Kharkiv, Ukraine', lat: 49.9935, lon: 36.2304, utc: 2 },
+      { id: 'dnipro', ua: 'Дніпро, Україна', en: 'Dnipro, Ukraine', lat: 48.4647, lon: 35.0462, utc: 2 },
+      { id: 'zaporizhzhia', ua: 'Запоріжжя, Україна', en: 'Zaporizhzhia, Ukraine', lat: 47.8388, lon: 35.1396, utc: 2 },
+      { id: 'vinnytsia', ua: 'Вінниця, Україна', en: 'Vinnytsia, Ukraine', lat: 49.2331, lon: 28.4682, utc: 2 },
+      { id: 'ivano_frankivsk', ua: 'Івано-Франківськ, Україна', en: 'Ivano-Frankivsk, Ukraine', lat: 48.9226, lon: 24.7111, utc: 2 },
+      { id: 'poltava', ua: 'Полтава, Україна', en: 'Poltava, Ukraine', lat: 49.5883, lon: 34.5514, utc: 2 },
+      { id: 'chernivtsi', ua: 'Чернівці, Україна', en: 'Chernivtsi, Ukraine', lat: 48.2921, lon: 25.9358, utc: 2 },
+      { id: 'warsaw', ua: 'Варшава, Польща', en: 'Warsaw, Poland', lat: 52.2297, lon: 21.0122, utc: 1 },
+      { id: 'krakow', ua: 'Краків, Польща', en: 'Krakow, Poland', lat: 50.0647, lon: 19.9450, utc: 1 },
+      { id: 'prague', ua: 'Прага, Чехія', en: 'Prague, Czechia', lat: 50.0755, lon: 14.4378, utc: 1 },
+      { id: 'berlin', ua: 'Берлін, Німеччина', en: 'Berlin, Germany', lat: 52.5200, lon: 13.4050, utc: 1 },
+      { id: 'vienna', ua: 'Відень, Австрія', en: 'Vienna, Austria', lat: 48.2082, lon: 16.3738, utc: 1 },
+      { id: 'paris', ua: 'Париж, Франція', en: 'Paris, France', lat: 48.8566, lon: 2.3522, utc: 1 },
+      { id: 'rome', ua: 'Рим, Італія', en: 'Rome, Italy', lat: 41.9028, lon: 12.4964, utc: 1 },
+      { id: 'madrid', ua: 'Мадрид, Іспанія', en: 'Madrid, Spain', lat: 40.4168, lon: -3.7038, utc: 1 },
+      { id: 'lisbon', ua: 'Лісабон, Португалія', en: 'Lisbon, Portugal', lat: 38.7223, lon: -9.1393, utc: 0 },
+      { id: 'london', ua: 'Лондон, Велика Британія', en: 'London, United Kingdom', lat: 51.5074, lon: -0.1278, utc: 0 },
+      { id: 'istanbul', ua: 'Стамбул, Туреччина', en: 'Istanbul, Turkey', lat: 41.0082, lon: 28.9784, utc: 3 },
+      { id: 'dubai', ua: 'Дубай, ОАЕ', en: 'Dubai, UAE', lat: 25.2048, lon: 55.2708, utc: 4 },
+      { id: 'denpasar', ua: 'Денпасар / Балі, Індонезія', en: 'Denpasar / Bali, Indonesia', lat: -8.6705, lon: 115.2126, utc: 8 },
+      { id: 'new_delhi', ua: 'Нью-Делі, Індія', en: 'New Delhi, India', lat: 28.6139, lon: 77.2090, utc: 5.5 },
+      { id: 'tokyo', ua: 'Токіо, Японія', en: 'Tokyo, Japan', lat: 35.6762, lon: 139.6503, utc: 9 },
+      { id: 'new_york', ua: 'Нью-Йорк, США', en: 'New York, USA', lat: 40.7128, lon: -74.0060, utc: -5 },
+      { id: 'los_angeles', ua: 'Лос-Анджелес, США', en: 'Los Angeles, USA', lat: 34.0522, lon: -118.2437, utc: -8 },
+      { id: 'toronto', ua: 'Торонто, Канада', en: 'Toronto, Canada', lat: 43.6532, lon: -79.3832, utc: -5 }
+    ];
+
+    // База 12 знаків Раші у системі Джйотіш (індекси 0..11 від Меша до Міна)
+    const rashiData = [
+      {
+        symbol: "♈",
+        sanskrit: { ua: "Меша", en: "Mesha" },
+        name: { ua: "Овен", en: "Aries" },
+        planet: { ua: "Мангала (Марс)", en: "Mangala (Mars)" },
+        element: { ua: "Агні (Вогонь)", en: "Agni (Fire)" },
+        guna: { ua: "Чара (Рухомий)", en: "Chara (Movable)" },
+        description: {
+          ua: "Меша (Овен) — знак першопрохідців, чистого імпульсу та внутрішньої сміливості. Енергія цього знаку наділяє рішучістю, щирістю, прагненням до справедливості та здатністю запалювати нові ідеї й вести за собою людей.",
+          en: "Mesha (Aries) is the sign of pioneers, pure spark, and inner courage. Its energy bestows decisiveness, sincerity, a quest for truth, and the ability to ignite fresh beginnings and inspire others."
+        },
+        tip: {
+          ua: "Спрямовуй свій вогонь у чітку мету й творчу дію, зберігаючи внутрішній спокій та терпіння до темпу інших людей.",
+          en: "Channel your inner fire into purposeful creation while cultivating patience and inner stillness toward others' pace."
+        }
+      },
+      {
+        symbol: "♉",
+        sanskrit: { ua: "Врішабха", en: "Vrishabha" },
+        name: { ua: "Телець", en: "Taurus" },
+        planet: { ua: "Шукра (Венера)", en: "Shukra (Venus)" },
+        element: { ua: "Прітхві (Земля)", en: "Prithvi (Earth)" },
+        guna: { ua: "Стхіра (Нерухомий)", en: "Sthira (Fixed)" },
+        description: {
+          ua: "Врішабха (Телець) — знак краси, чуттєвої гармонії, вірності та творчої стійкості. Під заступництвом Шукри (Венери) ти вмієш створювати затишок, притягувати достаток, бачити прекрасне у деталях і будувати надійний фундамент у житті.",
+          en: "Vrishabha (Taurus) is the sign of beauty, sensual harmony, devotion, and creative stability. Guided by Shukra (Venus), you naturally cultivate warmth, attract abundance, appreciate refined aesthetics, and build lasting foundations."
+        },
+        tip: {
+          ua: "Довіряй потоку змін і не бійся відпускати старе — твоя справжня опора завжди живе всередині тебе.",
+          en: "Trust the natural flow of change and release attachment to the familiar—your true stability always resides within."
+        }
+      },
+      {
+        symbol: "♊",
+        sanskrit: { ua: "Мітхуна", en: "Mithuna" },
+        name: { ua: "Близнюки", en: "Gemini" },
+        planet: { ua: "Будха (Меркурій)", en: "Budha (Mercury)" },
+        element: { ua: "Вайю (Повітря)", en: "Vayu (Air)" },
+        guna: { ua: "Двісвабхава (Двоїстий)", en: "Dwiswabhava (Dual)" },
+        description: {
+          ua: "Мітхуна (Близнюки) — знак живого інтелекту, слова, допитливості та тонкого зв'язку між світами і людьми. Будха (Меркурій) дарує тобі гнучкість розуму, дар спілкування, легкість у навчанні та вміння поєднувати різні ідеї.",
+          en: "Mithuna (Gemini) is the sign of vibrant intellect, eloquence, curiosity, and meaningful connection. Budha (Mercury) gifts you mental agility, expressive communication, a love of learning, and the talent to bridge diverse ideas."
+        },
+        tip: {
+          ua: "Обирай глибину замість розпорошення: тиша розуму допоможе почути головний голос твоєї інтуїції.",
+          en: "Choose depth over scattering your energy: moments of mental stillness will reveal the clearest voice of your intuition."
+        }
+      },
+      {
+        symbol: "♋",
+        sanskrit: { ua: "Карка", en: "Karka" },
+        name: { ua: "Рак", en: "Cancer" },
+        planet: { ua: "Чандра (Місяць)", en: "Chandra (Moon)" },
+        element: { ua: "Джала (Вода)", en: "Jala (Water)" },
+        guna: { ua: "Чара (Рухомий)", en: "Chara (Movable)" },
+        description: {
+          ua: "Карка (Рак) — знак глибокої емпатії, інтуїції, турботи та родової пам'яті. Під покровом Чандри (Місяця) ти тонко відчуваєш настрій простору й людей, володієш цілющою м'якістю та високою емоційною мудрістю.",
+          en: "Karka (Cancer) is the sign of deep empathy, intuition, nurturing care, and ancestral wisdom. Governed by Chandra (Moon), you keenly sense subtle emotions and carry healing gentleness alongside profound emotional insight."
+        },
+        tip: {
+          ua: "Дбайливо оберігай свої емоційні кордони й наповнюй власний ресурс перш ніж віддавати тепло світу.",
+          en: "Honor your emotional boundaries and replenish your own inner well before pouring warmth into the world."
+        }
+      },
+      {
+        symbol: "♌",
+        sanskrit: { ua: "Сімха", en: "Simha" },
+        name: { ua: "Лев", en: "Leo" },
+        planet: { ua: "Сур'я (Сонце)", en: "Surya (Sun)" },
+        element: { ua: "Агні (Вогонь)", en: "Agni (Fire)" },
+        guna: { ua: "Стхіра (Нерухомий)", en: "Sthira (Fixed)" },
+        description: {
+          ua: "Сімха (Лев) — знак благородного серця, царственої гідності та творчого самовираження. Сур'я (Сонце) наділяє тебе внутрішнім світлом, щедрістю душі, природним авторитетом та здатністю надихати оточуючих власним прикладом.",
+          en: "Simha (Leo) is the sign of a noble heart, sovereign dignity, and radiant self-expression. Surya (Sun) blesses you with inner light, generosity of spirit, natural leadership, and the power to uplift others through authenticity."
+        },
+        tip: {
+          ua: "Світи з відкритого серця без потреби щось доводити — твоя щирість сама притягує визнання.",
+          en: "Shine from an open heart without needing to prove your worth—your authenticity naturally attracts recognition."
+        }
+      },
+      {
+        symbol: "♍",
+        sanskrit: { ua: "Канья", en: "Kanya" },
+        name: { ua: "Діва", en: "Virgo" },
+        planet: { ua: "Будха (Меркурій)", en: "Budha (Mercury)" },
+        element: { ua: "Прітхві (Земля)", en: "Prithvi (Earth)" },
+        guna: { ua: "Двісвабхава (Двоїстий)", en: "Dwiswabhava (Dual)" },
+        description: {
+          ua: "Канья (Діва) — знак ясності, усвідомленого служіння, чистоти наміру та майстерності. Ти бачиш структуру там, де інші бачать хаос, вмієш зцілювати словом, турботою й увагою до найтонших деталей.",
+          en: "Kanya (Virgo) is the sign of discernment, mindful service, purity of intention, and refined mastery. You perceive harmony where others see chaos and heal through thoughtful care and attention to detail."
+        },
+        tip: {
+          ua: "Дозволь собі та світові бути живими, а не бездоганними — прийняття відкриває двері до справжньої гармонії.",
+          en: "Allow yourself and life to be alive rather than flawless—self-acceptance opens the doorway to true grace."
+        }
+      },
+      {
+        symbol: "♎",
+        sanskrit: { ua: "Тула", en: "Tula" },
+        name: { ua: "Терези", en: "Libra" },
+        planet: { ua: "Шукра (Венера)", en: "Shukra (Venus)" },
+        element: { ua: "Вайю (Повітря)", en: "Vayu (Air)" },
+        guna: { ua: "Чара (Рухомий)", en: "Chara (Movable)" },
+        description: {
+          ua: "Тула (Терези) — знак священної рівноваги, дипломатії, партнерства та естетичного смаку. Під впливом Шукри (Венери) ти прагнеш гармонії у стосунках, справедливості та краси в кожному прояві життя.",
+          en: "Tula (Libra) is the sign of sacred balance, diplomacy, partnership, and refined taste. Inspired by Shukra (Venus), you seek harmony in relationships, fairness, and beauty across every dimension of life."
+        },
+        tip: {
+          ua: "Шукай точку опори у власних цінностях, а не в очікуваннях оточуючих — тоді вибір завжди буде легким.",
+          en: "Anchor your decisions in your own core truth rather than others' expectations—clarity will naturally follow."
+        }
+      },
+      {
+        symbol: "♏",
+        sanskrit: { ua: "Врішчіка", en: "Vrishchika" },
+        name: { ua: "Скорпіон", en: "Scorpio" },
+        planet: { ua: "Мангала (Марс)", en: "Mangala (Mars)" },
+        element: { ua: "Джала (Вода)", en: "Jala (Water)" },
+        guna: { ua: "Стхіра (Нерухомий)", en: "Sthira (Fixed)" },
+        description: {
+          ua: "Врішчіка (Скорпіон) — знак глибинної трансформації, містичної проникливості та внутрішньої сили. Ти відчуваєш приховану суть речей, володієш магнетизмом, здатністю відроджуватися з попелу та зцілювати душу.",
+          en: "Vrishchika (Scorpio) is the sign of profound transformation, mystical insight, and resilient inner power. You perceive hidden truths beneath the surface and carry rare magnetism along with the gift of spiritual rebirth."
+        },
+        tip: {
+          ua: "Трансформуй контроль у довіру до Всесвіту: твоя вразливість — це джерело найвищої сили.",
+          en: "Transform the urge to control into trust in the Universe: your vulnerability is the gateway to your highest strength."
+        }
+      },
+      {
+        symbol: "♐",
+        sanskrit: { ua: "Дхану", en: "Dhanu" },
+        name: { ua: "Стрілець", en: "Sagittarius" },
+        planet: { ua: "Гуру (Юпітер)", en: "Guru (Jupiter)" },
+        element: { ua: "Агні (Вогонь)", en: "Agni (Fire)" },
+        guna: { ua: "Двісвабхава (Двоїстий)", en: "Dwiswabhava (Dual)" },
+        description: {
+          ua: "Дхану (Стрілець) — знак вищої мудрості, дхарми (призначення), духовного пошуку та широких горизонтів. Гуру (Юпітер) наділяє тебе оптимізмом, філософським поглядом на життя, щедрістю наставника та вірою у світлий задум долі.",
+          en: "Dhanu (Sagittarius) is the sign of higher wisdom, dharma (purpose), spiritual quest, and expansive horizons. Guru (Jupiter) blesses you with optimism, philosophical clarity, a teacher's generosity, and faith in life's higher purpose."
+        },
+        tip: {
+          ua: "Поєднуй високі ідеали з щоденними маленькими кроками — так велика мрія стає реальністю.",
+          en: "Unite your lofty ideals with grounded daily steps—this is how a grand vision becomes lived reality."
+        }
+      },
+      {
+        symbol: "♑",
+        sanskrit: { ua: "Макара", en: "Makara" },
+        name: { ua: "Козеріг", en: "Capricorn" },
+        planet: { ua: "Шані (Сатурн)", en: "Shani (Saturn)" },
+        element: { ua: "Прітхві (Земля)", en: "Prithvi (Earth)" },
+        guna: { ua: "Чара (Рухомий)", en: "Chara (Movable)" },
+        description: {
+          ua: "Макара (Козеріг) — знак зрілості, внутрішнього стрижня, витримки та кармічної відповідальності. Шані (Сатурн) дарує тобі здатність досягати вершин завдяки дисципліні, мудрості часу та вірності своєму покликанню.",
+          en: "Makara (Capricorn) is the sign of maturity, inner backbone, endurance, and karmic responsibility. Shani (Saturn) grants you the power to reach lasting peaks through discipline, patience with time, and devotion to your calling."
+        },
+        tip: {
+          ua: "Не забувай святкувати вже пройдений шлях і дозволяй собі радість без почуття обов'язку.",
+          en: "Remember to celebrate how far you have already climbed and allow yourself pure joy without obligation."
+        }
+      },
+      {
+        symbol: "♒",
+        sanskrit: { ua: "Кумбха", en: "Kumbha" },
+        name: { ua: "Водолій", en: "Aquarius" },
+        planet: { ua: "Шані (Сатурн)", en: "Shani (Saturn)" },
+        element: { ua: "Вайю (Повітря)", en: "Vayu (Air)" },
+        guna: { ua: "Стхіра (Нерухомий)", en: "Sthira (Fixed)" },
+        description: {
+          ua: "Кумбха (Водолій) — знак свободи духу, нестандартного бачення, гуманізму та ідей майбутнього. Ти мислиш поза шаблонами, відчуваєш пульс часу та несеш у світ оновлення, глибину і щиру дружню підтримку.",
+          en: "Kumbha (Aquarius) is the sign of spiritual freedom, visionary thinking, humanitarian ideals, and future wisdom. You think beyond convention, sense the pulse of collective evolution, and bring fresh insight into the world."
+        },
+        tip: {
+          ua: "Зберігаючи свободу, не втрачай теплого серцевого зв'язку з близькими людьми тут і зараз.",
+          en: "While honoring your independence, stay warmly connected to heartfelt human bonds in the present moment."
+        }
+      },
+      {
+        symbol: "♓",
+        sanskrit: { ua: "Міна", en: "Meena" },
+        name: { ua: "Риби", en: "Pisces" },
+        planet: { ua: "Гуру (Юпітер)", en: "Guru (Jupiter)" },
+        element: { ua: "Джала (Вода)", en: "Jala (Water)" },
+        guna: { ua: "Двісвабхава (Двоїстий)", en: "Dwiswabhava (Dual)" },
+        description: {
+          ua: "Міна (Риби) — знак безумовної любові, тонкої інтуїції, творчого натхнення та духовної глибини. Гуру (Юпітер) відкриває тобі доступ до океану мудрості, співчуття, образного мислення та єдності зі Всесвітом.",
+          en: "Meena (Pisces) is the sign of unconditional love, subtle intuition, artistic inspiration, and spiritual depth. Guru (Jupiter) opens an ocean of wisdom, compassion, poetic imagination, and soulful unity with the cosmos."
+        },
+        tip: {
+          ua: "Заземлюй свої тонкі відчуття через творчість, медитацію та тілесні практики, щоб залишатися в балансі.",
+          en: "Ground your heightened sensitivity through creativity, meditation, and mindful embodiment to stay centered."
+        }
+      }
+    ];
+
+    // Словник інтерфейсу українською та англійською мовами
+    const i18n = {
+      ua: {
+        brandSubtitle: "Ведична астрологія Джйотіш",
+        heroBadge: "Сидеричний зодіак • Лагна та Раші",
+        heroTitle: "Дізнайся свою Лагну (висхідний знак) та знак за Джйотіш",
+        heroDesc: "У ведичній астрології Лагна (висхідний знак) є основою натальної карти. Введи дату, час і місце народження, щоб розрахувати Лагну (висхідний знак) та Сур'я Раші (Сонячний знак).",
+        labelDay: "День",
+        labelMonth: "Місяць",
+        labelYear: "Рік народження",
+        placeholderDay: "Обери день",
+        placeholderMonth: "Обери місяць",
+        placeholderYear: "Обери рік",
+        labelTime: "Час народження (місцевий)",
+        timeHint: "24-год формат (ГГ:ХХ)",
+        unknownTimeLabel: "Я не знаю точний час народження",
+        labelCity: "Місто народження",
+        cityPlaceholder: "Почни вводити місто (Київ, Львів, Warsaw, London...)",
+        toggleCoordsBtnText: "Налаштувати координати та часовий пояс (UTC) вручну",
+        labelLat: "Широта (Latitude)",
+        labelLon: "Довгота (Longitude)",
+        labelUtc: "Часовий пояс (UTC)",
+        submitBtnText: "Розрахувати Лагну та знак зодіаку",
+        methodologyNote: "Розрахунок виконується у сидеричному (зоряному) зодіаку. Лагна (висхідний знак) змінюється кожні ~2 години, тому для її точного визначення важливі час і місто народження. Якщо час невідомий, калькулятор визначить твій Сонячний знак (Сур'я Раші).",
+        unknownTimeNoticeTitle: "Лагну (висхідний знак) не розраховано, оскільки час народження не вказано",
+        unknownTimeNoticeBody: "Висхідний знак (Лагна) змінюється приблизно кожні 2 години відповідно до обертання Землі. Нижче показаний твій сидеричний Сонячний знак (Сур'я Раші). Якщо дізнаєшся час народження (навіть приблизний інтервал), ми зможемо уточнити Лагну на індивідуальній консультації.",
+        tabLagnaLabel: "Лагна (Висхідний знак)",
+        tabSuryaLabel: "Сур'я Раші (Сонячний знак)",
+        stripLagnaEyebrow: "Твоя Лагна (Висхідний знак)",
+        stripSuryaEyebrow: "Твоя Сур'я Раші (Сонячний знак)",
+        resultTagLagna: "Твоя Лагна (Висхідний знак • 1-й дім)",
+        resultTagSurya: "Твоя Сур'я Раші (Сонячний знак у Джйотіш)",
+        lagnaRoleNote: "Лагна (висхідний знак) • Вектор особистості та життєвого шляху",
+        suryaRoleNote: "Сур'я Раші (Сонячний знак) • Внутрішнє світло душі",
+        metaPlanetLabel: "Планета-управитель",
+        metaElementLabel: "Стихія (Таттва)",
+        metaGunaLabel: "Якість знаку (Гуна)",
+        tipTitle: "Кармічний фокус & порада",
+        copyBtnText: "Скопіювати результат для Stories",
+        copyStatus: "✓ Скопійовано в буфер обміну",
+        ctaEyebrow: "Глибше пізнання себе з @astro_jyoti",
+        ctaTitle: "Хочеш розкрити свою карту повністю?",
+        ctaSubtitle: "Лагна (висхідний знак) і Сонячний знак відкривають портрет особистості. У повній натальній карті ми також дивимося Чандра Раші (Місячний знак), Накшатри (місячні стоянки), планетні періоди та твоє призначення.",
+        service1Title: "Індивідуальний розбір натальної карти",
+        service1Desc: "Визначення Лагни (висхідного знаку), Місячного знаку, сильних сторін, фінансового потенціалу, стосунків та кармічних задач за Джйотіш.",
+        service1Btn: "Записатися на консультацію",
+        service2Title: "Навчання Джйотіш та жіночі практики",
+        service2Desc: "Авторські курси з ведичної астрології з нуля, методички з гармонізації планет та глибинні жіночі практики.",
+        service2Btn: "Обрати курс або практику",
+        igMainBtn: "Перейти в блог @astro_jyoti в Instagram",
+        footerTagline: " • Ведична астрологія Джйотіш (Сидеричний зодіак)",
+        footerCopyright: "Створено з любов'ю до зірок та знань Сходу",
+        errorSelectDate: "Будь ласка, обери день, місяць та рік народження.",
+        errorInvalidDate: "Такої дати не існує в обраному місяці (наприклад, 31 лютого). Перевір, будь ласка, число.",
+        errorInvalidTime: "Будь ласка, вкажи коректний час народження або познач «Я не знаю точний час народження».",
+        errorInvalidCoords: "Будь ласка, перевір коректність широти (-90..90), довготи (-180..180) та часового поясу UTC.",
+        noCitiesFound: "Місто не знайдено — введи координати вручну нижче",
+        months: [
+          "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+          "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+        ],
+        shareTemplate: (state) => {
+          const surya = rashiData[state.suryaIndex];
+          if (state.hasLagna) {
+            const lagna = rashiData[state.lagnaIndex];
+            return `✨ Моя карта за ведичною астрологією Джйотіш:\n☉ Висхідний знак (Лагна): ${lagna.symbol} ${lagna.sanskrit.ua} (${lagna.name.ua})\n✦ Сонячний знак (Сур'я Раші): ${surya.symbol} ${surya.sanskrit.ua} (${surya.name.ua})\n🪐 Управитель висхідного знаку: ${lagna.planet.ua}\n\nДізнайся свою Лагну у @astro_jyoti!`;
+          }
+          return `✨ Мій знак за ведичною астрологією Джйотіш:\n${surya.symbol} Сонячний знак (Сур'я Раші): ${surya.sanskrit.ua} (${surya.name.ua})\n🪐 Управитель: ${surya.planet.ua}\n🔥 Стихія: ${surya.element.ua}\n\nДізнайся свій знак у @astro_jyoti!`;
+        }
+      },
+      en: {
+        brandSubtitle: "Vedic Astrology • Jyotish",
+        heroBadge: "Sidereal Zodiac • Lagna & Rashi",
+        heroTitle: "Discover Your Lagna (Ascendant) & Vedic Zodiac Sign",
+        heroDesc: "In Vedic astrology, Lagna (the Ascending Sign) is the anchor of your birth chart. Enter your birth date, time, and city to reveal both your Lagna (Ascendant) and Surya Rashi (Sun Sign).",
+        labelDay: "Day",
+        labelMonth: "Month",
+        labelYear: "Year",
+        placeholderDay: "Select day",
+        placeholderMonth: "Select month",
+        placeholderYear: "Select year",
+        labelTime: "Birth Time (Local)",
+        timeHint: "24-hour format (HH:MM)",
+        unknownTimeLabel: "I don't know my exact birth time",
+        labelCity: "Birth City",
+        cityPlaceholder: "Type a city (Kyiv, Lviv, Warsaw, London, New York...)",
+        toggleCoordsBtnText: "Set latitude, longitude & UTC offset manually",
+        labelLat: "Latitude",
+        labelLon: "Longitude",
+        labelUtc: "Timezone (UTC)",
+        submitBtnText: "Calculate Lagna & Zodiac Sign",
+        methodologyNote: "Calculated in the Sidereal (star-based) Zodiac. Lagna (Ascendant) changes roughly every 2 hours, requiring accurate birth time and location. If birth time is unknown, your Sidereal Sun Sign (Surya Rashi) will be revealed.",
+        unknownTimeNoticeTitle: "Lagna (Ascendant) was not calculated because birth time is unknown",
+        unknownTimeNoticeBody: "The Ascending Sign (Lagna) shifts roughly every 2 hours as the Earth rotates. Below is your Sidereal Sun Sign (Surya Rashi). If you later find an approximate birth window, we can rectify your Ascendant during a personal consultation.",
+        tabLagnaLabel: "Lagna (Ascendant)",
+        tabSuryaLabel: "Surya Rashi (Sun Sign)",
+        stripLagnaEyebrow: "Your Lagna (Ascendant)",
+        stripSuryaEyebrow: "Your Surya Rashi (Sun Sign)",
+        resultTagLagna: "Your Lagna (Ascending Sign • 1st House)",
+        resultTagSurya: "Your Surya Rashi (Vedic Sun Sign)",
+        lagnaRoleNote: "Lagna (Ascending Sign) • Core Personality & Life Path",
+        suryaRoleNote: "Surya Rashi (Sun Sign) • Inner Light of the Soul",
+        metaPlanetLabel: "Ruling Planet",
+        metaElementLabel: "Element (Tattva)",
+        metaGunaLabel: "Sign Quality (Guna)",
+        tipTitle: "Karmic Focus & Guidance",
+        copyBtnText: "Copy Result for Stories",
+        copyStatus: "✓ Copied to clipboard",
+        ctaEyebrow: "Deeper Self-Discovery with @astro_jyoti",
+        ctaTitle: "Want to Unlock Your Full Birth Chart?",
+        ctaSubtitle: "Your Lagna (Ascendant) and Sun sign reveal the core portrait of your soul. A full Vedic reading also explores your Chandra Rashi (Moon Sign), Nakshatras (lunar mansions), planetary periods, and life purpose.",
+        service1Title: "Personal Natal Chart Reading",
+        service1Desc: "In-depth Jyotish analysis of your Lagna (Ascendant), Moon sign, strengths, career & wealth potential, relationships, and karmic path.",
+        service1Btn: "Book a Consultation",
+        service2Title: "Jyotish Courses & Women's Practices",
+        service2Desc: "Signature Vedic astrology training from scratch, planetary remedy guides, and transformative feminine practices.",
+        service2Btn: "Explore Courses & Guides",
+        igMainBtn: "Follow @astro_jyoti on Instagram",
+        footerTagline: " • Vedic Astrology Jyotish (Sidereal Zodiac)",
+        footerCopyright: "Crafted with devotion to the stars and Eastern wisdom",
+        errorSelectDate: "Please select your birth day, month, and year.",
+        errorInvalidDate: "This date does not exist in the selected month (e.g., Feb 31). Please check the day.",
+        errorInvalidTime: "Please enter a valid birth time or check 'I don't know my exact birth time'.",
+        errorInvalidCoords: "Please check that latitude (-90..90), longitude (-180..180), and UTC offset are valid.",
+        noCitiesFound: "City not found — enter coordinates manually below",
+        months: [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ],
+        shareTemplate: (state) => {
+          const surya = rashiData[state.suryaIndex];
+          if (state.hasLagna) {
+            const lagna = rashiData[state.lagnaIndex];
+            return `✨ My Vedic Astrology Chart (Jyotish):\n☉ Ascendant (Lagna): ${lagna.symbol} ${lagna.sanskrit.en} (${lagna.name.en})\n✦ Sun Sign (Surya Rashi): ${surya.symbol} ${surya.sanskrit.en} (${surya.name.en})\n🪐 Ascendant Lord: ${lagna.planet.en}\n\nDiscover yours with @astro_jyoti!`;
+          }
+          return `✨ My Vedic Astrology Sign (Jyotish):\n${surya.symbol} Sun Sign (Surya Rashi): ${surya.sanskrit.en} (${surya.name.en})\n🪐 Ruling Planet: ${surya.planet.en}\n🔥 Element: ${surya.element.en}\n\nFind yours with @astro_jyoti!`;
+        }
+      }
+    };
+
+    // Заповнення випадаючих списків дня, місяця і року
+    function populateDateSelectors() {
+      const daySelect = document.getElementById('birthDay');
+      const monthSelect = document.getElementById('birthMonth');
+      const yearSelect = document.getElementById('birthYear');
+
+      const prevDay = daySelect.value;
+      const prevMonth = monthSelect.value;
+      const prevYear = yearSelect.value;
+      const t = i18n[currentLang];
+
+      // Дні 1..31
+      daySelect.innerHTML = `<option value="" disabled ${!prevDay ? 'selected' : ''}>${t.placeholderDay}</option>`;
+      for (let d = 1; d <= 31; d++) {
+        const selected = String(d) === prevDay ? 'selected' : '';
+        daySelect.innerHTML += `<option value="${d}" ${selected}>${d}</option>`;
+      }
+
+      // Місяці 1..12
+      monthSelect.innerHTML = `<option value="" disabled ${!prevMonth ? 'selected' : ''}>${t.placeholderMonth}</option>`;
+      t.months.forEach((mName, idx) => {
+        const val = idx + 1;
+        const selected = String(val) === prevMonth ? 'selected' : '';
+        monthSelect.innerHTML += `<option value="${val}" ${selected}>${mName}</option>`;
+      });
+
+      // Роки 1935..поточний рік
+      const currentYear = new Date().getFullYear();
+      yearSelect.innerHTML = `<option value="" disabled ${!prevYear ? 'selected' : ''}>${t.placeholderYear}</option>`;
+      for (let y = currentYear; y >= 1935; y--) {
+        const selected = String(y) === prevYear ? 'selected' : '';
+        yearSelect.innerHTML += `<option value="${y}" ${selected}>${y}</option>`;
+      }
+    }
+
+    // Приблизне визначення літнього часу (DST) для Європи / США для обраного міста
+    function getEffectiveUtcOffset(city, year, month, day) {
+      if (!city) return parseFloat(document.getElementById('inputUtc').value) || 0;
+      let offset = city.utc;
+      const europeanIds = ['kyiv', 'lviv', 'odesa', 'kharkiv', 'dnipro', 'zaporizhzhia', 'vinnytsia', 'ivano_frankivsk', 'poltava', 'chernivtsi', 'warsaw', 'krakow', 'prague', 'berlin', 'vienna', 'paris', 'rome', 'madrid', 'lisbon', 'london'];
+      const usCanadaIds = ['new_york', 'los_angeles', 'toronto'];
+
+      if (europeanIds.includes(city.id)) {
+        if (month > 3 && month < 10) offset += 1;
+        else if (month === 3 && day >= 25) offset += 1;
+        else if (month === 10 && day < 25) offset += 1;
+      } else if (usCanadaIds.includes(city.id)) {
+        if (month > 3 && month < 11) offset += 1;
+        else if (month === 3 && day >= 10) offset += 1;
+        else if (month === 11 && day < 3) offset += 1;
+      }
+      return offset;
+    }
+
+    // Вибір міста зі списку
+    function selectCity(cityId) {
+      const city = citiesDatabase.find((c) => c.id === cityId);
+      if (!city) return;
+      selectedCity = city;
+
+      document.getElementById('citySearchInput').value = city[currentLang];
+      document.getElementById('inputLat').value = city.lat;
+      document.getElementById('inputLon').value = city.lon;
+
+      const y = parseInt(document.getElementById('birthYear').value, 10) || 2000;
+      const m = parseInt(document.getElementById('birthMonth').value, 10) || 1;
+      const d = parseInt(document.getElementById('birthDay').value, 10) || 1;
+      const effectiveUtc = getEffectiveUtcOffset(city, y, m, d);
+      document.getElementById('inputUtc').value = effectiveUtc;
+
+      syncManualCoordsToBadge();
+      closeCityDropdown();
+    }
+
+    // Оновлення бейджа координат і UTC
+    function syncManualCoordsToBadge() {
+      const lat = parseFloat(document.getElementById('inputLat').value);
+      const lon = parseFloat(document.getElementById('inputLon').value);
+      const utc = parseFloat(document.getElementById('inputUtc').value);
+      if (isNaN(lat) || isNaN(lon) || isNaN(utc)) return;
+
+      const latDir = lat >= 0 ? 'N' : 'S';
+      const lonDir = lon >= 0 ? 'E' : 'W';
+      const utcSign = utc >= 0 ? `+${utc}` : `${utc}`;
+      document.getElementById('selectedCoordsBadge').textContent =
+        `${Math.abs(lat).toFixed(2)}°${latDir}, ${Math.abs(lon).toFixed(2)}°${lonDir} • UTC${utcSign}`;
+    }
+
+    // Відкриття та фільтрація випадаючого списку міст
+    function renderCityDropdown(filterText = '') {
+      const dropdown = document.getElementById('cityDropdown');
+      const query = filterText.trim().toLowerCase();
+
+      const filtered = citiesDatabase.filter(
+        (c) =>
+          c.ua.toLowerCase().includes(query) ||
+          c.en.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        dropdown.innerHTML = `<div class="px-4 py-3 text-xs text-[#7a6b5c]">${i18n[currentLang].noCitiesFound}</div>`;
+        return;
+      }
+
+      dropdown.innerHTML = filtered
+        .map((c) => {
+          const utcSign = c.utc >= 0 ? `+${c.utc}` : `${c.utc}`;
+          return `
+            <button type="button" onclick="selectCity('${c.id}')" class="w-full text-left px-4 py-2.5 hover:bg-amber-100/70 transition-colors flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs sm:text-sm text-[#241c2c]">${c[currentLang]}</span>
+              <span class="text-[11px] font-mono text-[#8a611e] shrink-0">UTC${utcSign}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function openCityDropdown() {
+      renderCityDropdown(document.getElementById('citySearchInput').value);
+      document.getElementById('cityDropdown').classList.remove('hidden');
+    }
+
+    function closeCityDropdown() {
+      document.getElementById('cityDropdown').classList.add('hidden');
+    }
+
+    function handleCityInput() {
+      selectedCity = null;
+      openCityDropdown();
+    }
+
+    // Показ / приховування ручного налаштування координат
+    function toggleManualCoords() {
+      const panel = document.getElementById('manualCoordsPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    // Перемикач «Я не знаю точний час народження»
+    function toggleUnknownTime() {
+      const isUnknown = document.getElementById('unknownTimeCheckbox').checked;
+      const timeInput = document.getElementById('birthTime');
+      const locationSection = document.getElementById('locationSection');
+
+      timeInput.disabled = isUnknown;
+      if (isUnknown) {
+        locationSection.classList.add('opacity-45', 'pointer-events-none');
+      } else {
+        locationSection.classList.remove('opacity-45', 'pointer-events-none');
+      }
+    }
+
+    // =========================================================================
+    // АСТРОНОМІЧНИЙ ДВИГУН ДЖЙОТІШ (Сидеричний зодіак / Лахірі Айанамша)
+    // =========================================================================
+
+    function normalizeDegrees(deg) {
+      let d = deg % 360;
+      if (d < 0) d += 360;
+      return d;
+    }
+
+    function degToRad(deg) {
+      return (deg * Math.PI) / 180;
+    }
+
+    function radToDeg(rad) {
+      return (rad * 180) / Math.PI;
+    }
+
+    // 1. Обчислення Юліанського дня (Julian Day) для дати та часу в UTC
+    function computeJulianDay(year, month, day, utcHourDecimal) {
+      let y = year;
+      let m = month;
+      if (m <= 2) {
+        y -= 1;
+        m += 12;
+      }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const dayFraction = day + utcHourDecimal / 24.0;
+      return (
+        Math.floor(365.25 * (y + 4716)) +
+        Math.floor(30.6001 * (m + 1)) +
+        dayFraction +
+        B -
+        1524.5
+      );
+    }
+
+    // 2. Айанамша Лахірі (Lahiri Ayanamsa) у градусах для заданого Юліанського дня
+    function computeLahiriAyanamsa(jd) {
+      const yearsSinceJ2000 = (jd - 2451545.0) / 365.25;
+      return 23.853056 + (yearsSinceJ2000 * 50.290966) / 3600.0;
+    }
+
+    // 3. Сидерична екліптична довгота Сонця (Surya) у градусах (0..360)
+    function computeSiderealSunLongitude(jd, ayanamsa) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0 = normalizeDegrees(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = normalizeDegrees(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+      const Mrad = degToRad(M);
+      const C =
+        (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad) +
+        (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad) +
+        0.000289 * Math.sin(3 * Mrad);
+      const tropicalSun = normalizeDegrees(L0 + C);
+      return normalizeDegrees(tropicalSun - ayanamsa);
+    }
+
+    // 4. Сидерична Лагна (Висхідний знак / Ascendant) у градусах (0..360)
+    function computeSiderealLagnaLongitude(jd, latitudeDeg, longitudeDeg, ayanamsa) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const gmstDeg = normalizeDegrees(
+        280.46061837 +
+          360.98564736629 * (jd - 2451545.0) +
+          0.000387933 * T * T -
+          (T * T * T) / 38710000.0
+      );
+      const ramcDeg = normalizeDegrees(gmstDeg + longitudeDeg);
+      const ramcRad = degToRad(ramcDeg);
+
+      const epsDeg =
+        23.43929111 -
+        (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600.0;
+      const epsRad = degToRad(epsDeg);
+      const latRad = degToRad(latitudeDeg);
+
+      const y = Math.cos(ramcRad);
+      const x = -(Math.sin(ramcRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad));
+      const tropicalAscDeg = normalizeDegrees(radToDeg(Math.atan2(y, x)));
+
+      return normalizeDegrees(tropicalAscDeg - ayanamsa);
+    }
+
+    // Генерація м'яких золотистих та лавандових зірочок на світлому фоні
+    function createStarfield() {
+      const container = document.getElementById('starfield');
+      const starCount = 48;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        const size = Math.random() * 2.6 + 1.2;
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const opacity = Math.random() * 0.45 + 0.2;
+        const isGold = i % 3 !== 0;
+
+        star.className = 'absolute rounded-full';
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${left}%`;
+        star.style.top = `${top}%`;
+        star.style.opacity = opacity;
+        star.style.backgroundColor = isGold ? '#c89d54' : '#9d84b7';
+        if (size > 2.4) {
+          star.style.boxShadow = isGold
+            ? '0 0 8px rgba(200, 157, 84, 0.55)'
+            : '0 0 6px rgba(157, 132, 183, 0.45)';
+        }
+        fragment.appendChild(star);
+      }
+      container.appendChild(fragment);
+    }
+
+    // Перевірка коректності дати
+    function isValidCalendarDate(day, month, year) {
+      const checkYear = parseInt(year, 10);
+      const testDate = new Date(checkYear, month - 1, day);
+      return (
+        testDate.getFullYear() === checkYear &&
+        testDate.getMonth() === month - 1 &&
+        testDate.getDate() === day
+      );
+    }
+
+    // Обробка відправки форми
+    function handleCalculate(event) {
+      event.preventDefault();
+      const dayVal = parseInt(document.getElementById('birthDay').value, 10);
+      const monthVal = parseInt(document.getElementById('birthMonth').value, 10);
+      const yearVal = parseInt(document.getElementById('birthYear').value, 10);
+      const isUnknownTime = document.getElementById('unknownTimeCheckbox').checked;
+
+      const errorBox = document.getElementById('errorBox');
+      const errorText = document.getElementById('errorText');
+      const t = i18n[currentLang];
+
+      if (!dayVal || !monthVal || !yearVal) {
+        errorText.textContent = t.errorSelectDate;
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!isValidCalendarDate(dayVal, monthVal, yearVal)) {
+        errorText.textContent = t.errorInvalidDate;
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      let localHourDecimal = 12.0;
+      let lat = parseFloat(document.getElementById('inputLat').value);
+      let lon = parseFloat(document.getElementById('inputLon').value);
+      let utcOffset = parseFloat(document.getElementById('inputUtc').value);
+
+      if (!isUnknownTime) {
+        const timeStr = document.getElementById('birthTime').value;
+        if (!timeStr || !timeStr.includes(':')) {
+          errorText.textContent = t.errorInvalidTime;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        const [hh, mm] = timeStr.split(':').map(Number);
+        if (isNaN(hh) || isNaN(mm)) {
+          errorText.textContent = t.errorInvalidTime;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        localHourDecimal = hh + mm / 60.0;
+
+        if (selectedCity) {
+          utcOffset = getEffectiveUtcOffset(selectedCity, yearVal, monthVal, dayVal);
+          document.getElementById('inputUtc').value = utcOffset;
+          syncManualCoordsToBadge();
+        }
+
+        if (isNaN(lat) || lat < -90 || lat > 90 || isNaN(lon) || lon < -180 || lon > 180 || isNaN(utcOffset)) {
+          errorText.textContent = t.errorInvalidCoords;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+      } else {
+        utcOffset = 0;
+      }
+
+      errorBox.classList.add('hidden');
+
+      const utcHourDecimal = localHourDecimal - utcOffset;
+      const jd = computeJulianDay(yearVal, monthVal, dayVal, utcHourDecimal);
+      const ayanamsa = computeLahiriAyanamsa(jd);
+
+      // Розрахунок Сур'я Раші (Сонячний знак)
+      const suryaLon = computeSiderealSunLongitude(jd, ayanamsa);
+      const suryaIndex = Math.floor(suryaLon / 30) % 12;
+      const suryaDegInSign = suryaLon % 30;
+
+      // Розрахунок Лагни (Висхідного знаку), якщо відомий час народження
+      let lagnaIndex = null;
+      let lagnaDegInSign = null;
+      if (!isUnknownTime) {
+        const lagnaLon = computeSiderealLagnaLongitude(jd, lat, lon, ayanamsa);
+        lagnaIndex = Math.floor(lagnaLon / 30) % 12;
+        lagnaDegInSign = lagnaLon % 30;
+      }
+
+      calcState = {
+        hasLagna: !isUnknownTime,
+        lagnaIndex,
+        lagnaDegInSign,
+        suryaIndex,
+        suryaDegInSign
+      };
+
+      activeResultTab = calcState.hasLagna ? 'lagna' : 'surya';
+      renderResults(true);
+    }
+
+    // Перемикання вкладок результату ('lagna' або 'surya')
+    function switchResultTab(tabName) {
+      if (!calcState) return;
+      if (tabName === 'lagna' && !calcState.hasLagna) return;
+      activeResultTab = tabName;
+      renderResults(false);
+    }
+
+    // Форматування градусів у вигляді 14°25'
+    function formatDegreeMinutes(degFloat) {
+      const deg = Math.floor(degFloat);
+      const min = Math.floor((degFloat - deg) * 60);
+      return `${deg}°${String(min).padStart(2, '0')}'`;
+    }
+
+    // Відображення результатів (Лагна + Сур'я Раші або лише Сур'я Раші)
+    function renderResults(shouldScroll = false) {
+      if (!calcState) return;
+      const lang = currentLang;
+      const t = i18n[lang];
+
+      const unknownNotice = document.getElementById('unknownTimeNotice');
+      const tabsBar = document.getElementById('resultTabsBar');
+      const dualStrip = document.getElementById('dualSummaryStrip');
+
+      if (calcState.hasLagna) {
+        unknownNotice.classList.add('hidden');
+        tabsBar.classList.remove('hidden');
+        dualStrip.classList.remove('hidden');
+
+        const lagnaSign = rashiData[calcState.lagnaIndex];
+        const suryaSign = rashiData[calcState.suryaIndex];
+
+        document.getElementById('stripLagnaValue').textContent = `${lagnaSign.sanskrit[lang]} (${lagnaSign.name[lang]})`;
+        document.getElementById('stripLagnaDeg').textContent = `${formatDegreeMinutes(calcState.lagnaDegInSign)} • ${lagnaSign.planet[lang]}`;
+        document.getElementById('stripLagnaSymbol').textContent = lagnaSign.symbol;
+
+        document.getElementById('stripSuryaValue').textContent = `${suryaSign.sanskrit[lang]} (${suryaSign.name[lang]})`;
+        document.getElementById('stripSuryaDeg').textContent = `${formatDegreeMinutes(calcState.suryaDegInSign)} • ${suryaSign.planet[lang]}`;
+        document.getElementById('stripSuryaSymbol').textContent = suryaSign.symbol;
+
+        // Стилізація активної вкладки у світлій золотистій гамі
+        const tabLagnaBtn = document.getElementById('tabLagnaBtn');
+        const tabSuryaBtn = document.getElementById('tabSuryaBtn');
+        if (activeResultTab === 'lagna') {
+          tabLagnaBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-[#e5c17b] to-[#d5aa58] text-[#1f1625] shadow-sm cursor-pointer flex items-center justify-center gap-1.5';
+          tabSuryaBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer flex items-center justify-center gap-1.5';
+        } else {
+          tabSuryaBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-[#e5c17b] to-[#d5aa58] text-[#1f1625] shadow-sm cursor-pointer flex items-center justify-center gap-1.5';
+          tabLagnaBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer flex items-center justify-center gap-1.5';
+        }
+      } else {
+        unknownNotice.classList.remove('hidden');
+        tabsBar.classList.add('hidden');
+        dualStrip.classList.add('hidden');
+      }
+
+      // Дані для детальної картки (Лагна або Сур'я Раші)
+      const isShowingLagna = calcState.hasLagna && activeResultTab === 'lagna';
+      const signIndex = isShowingLagna ? calcState.lagnaIndex : calcState.suryaIndex;
+      const degInSign = isShowingLagna ? calcState.lagnaDegInSign : calcState.suryaDegInSign;
+      const sign = rashiData[signIndex];
+
+      document.getElementById('resultLabelTag').textContent = isShowingLagna ? t.resultTagLagna : t.resultTagSurya;
+      document.getElementById('resultDateRange').textContent = `${formatDegreeMinutes(degInSign)} ${sign.sanskrit[lang]} (${sign.name[lang]})`;
+      document.getElementById('resultSignTitle').textContent = `${sign.sanskrit[lang]} (${sign.name[lang]})`;
+      document.getElementById('resultSanskritSub').textContent = isShowingLagna ? t.lagnaRoleNote : t.suryaRoleNote;
+
+      document.getElementById('resultSymbolBox').textContent = sign.symbol;
+      document.getElementById('metaPlanetValue').textContent = sign.planet[lang];
+      document.getElementById('metaElementValue').textContent = sign.element[lang];
+      document.getElementById('metaGunaValue').textContent = sign.guna[lang];
+      document.getElementById('resultDescription').textContent = sign.description[lang];
+      document.getElementById('resultTip').textContent = sign.tip[lang];
+
+      const resultSection = document.getElementById('resultSection');
+      resultSection.classList.remove('hidden');
+
+      requestAnimationFrame(() => {
+        resultSection.classList.remove('opacity-0', 'translate-y-4');
+        resultSection.classList.add('opacity-100', 'translate-y-0');
+      });
+
+      if (shouldScroll) {
+        setTimeout(() => {
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }
+
+    // Перемикання мови UA / EN
+    function setLanguage(lang) {
+      if (lang !== 'ua' && lang !== 'en') return;
+      currentLang = lang;
+      document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+
+      const btnUA = document.getElementById('btnLangUA');
+      const btnEN = document.getElementById('btnLangEN');
+
+      if (lang === 'ua') {
+        btnUA.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 bg-gradient-to-r from-[#dfb975] to-[#cca052] text-[#1f1625] shadow-sm cursor-pointer';
+        btnEN.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer';
+      } else {
+        btnEN.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 bg-gradient-to-r from-[#dfb975] to-[#cca052] text-[#1f1625] shadow-sm cursor-pointer';
+        btnUA.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 text-[#5c5066] hover:text-[#241c2c] cursor-pointer';
+      }
+
+      const t = i18n[lang];
+      const textMap = [
+        'brandSubtitle', 'heroBadge', 'heroTitle', 'heroDesc',
+        'labelDay', 'labelMonth', 'labelYear', 'labelTime', 'timeHint',
+        'unknownTimeLabel', 'labelCity', 'toggleCoordsBtnText',
+        'labelLat', 'labelLon', 'labelUtc', 'submitBtnText',
+        'methodologyNote', 'unknownTimeNoticeTitle', 'unknownTimeNoticeBody',
+        'tabLagnaLabel', 'tabSuryaLabel', 'stripLagnaEyebrow', 'stripSuryaEyebrow',
+        'metaPlanetLabel', 'metaElementLabel', 'metaGunaLabel', 'tipTitle',
+        'copyBtnText', 'copyStatus', 'ctaEyebrow', 'ctaTitle',
+        'ctaSubtitle', 'service1Title', 'service1Desc', 'service1Btn',
+        'service2Title', 'service2Desc', 'service2Btn', 'igMainBtn',
+        'footerTagline', 'footerCopyright'
+      ];
+
+      textMap.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && t[id]) el.textContent = t[id];
+      });
+
+      const cityInput = document.getElementById('citySearchInput');
+      cityInput.placeholder = t.cityPlaceholder;
+      if (selectedCity) {
+        cityInput.value = selectedCity[lang];
+      }
+
+      populateDateSelectors();
+
+      if (calcState !== null) {
+        renderResults(false);
+      }
+    }
+
+    // Копіювання результату в буфер обміну для публікації в Instagram Stories
+    function copyResultToClipboard() {
+      if (!calcState) return;
+      const textToCopy = i18n[currentLang].shareTemplate(calcState);
+
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        const statusEl = document.getElementById('copyStatus');
+        statusEl.classList.remove('opacity-0');
+        statusEl.classList.add('opacity-100');
+        setTimeout(() => {
+          statusEl.classList.remove('opacity-100');
+          statusEl.classList.add('opacity-0');
+        }, 2800);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    // Запуск після завантаження сторінки
+    window.addEventListener('DOMContentLoaded', () => {
+      createStarfield();
+      populateDateSelectors();
+      // Встановлюємо Київ за замовчуванням для зручності
+      selectCity('kyiv');
+
+      // Закриття списку міст при кліку поза ним
+      document.addEventListener('click', (e) => {
+        const locSection = document.getElementById('locationSection');
+        if (locSection && !locSection.contains(e.target)) {
+          closeCityDropdown();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
